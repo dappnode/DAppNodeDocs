@@ -752,6 +752,11 @@ const sidebars = {
     },
     {
       type: "doc",
+      label: "Node Status Reports",
+      id: "dev/node-status",
+    },
+    {
+      type: "doc",
       label: "Package DNS",
       id: "dev/dns",
     },
