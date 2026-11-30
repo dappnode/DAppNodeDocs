@@ -8,7 +8,7 @@ llm_description: "How a node package declares its nodes in the manifest and repo
 A node package can tell the Dappnode dashboard what its client is doing: which sync phase it is in and how far along, what it does before its API answers (for example downloading a snapshot), what keeps running after it reached the head, and which problems it sees. The package declares its nodes in the manifest field [`nodes`](./references/manifest.md#nodes), and the service's Docker healthcheck prints a small JSON **status report**.
 
 :::info
-Today the dappmanager reads status reports from **execution clients** only: the service declared with `role: "execution"` and `report: "healthcheck"` in the package selected as execution client for a network in Stakers. The rest of the `nodes` field is defined but not used yet, see [Not used yet](#not-used-yet).
+Today the dappmanager reads status reports from **execution clients** only: the service declared with `role: "execution"` and `report: "healthcheck"` in the package selected as execution client for a network in Stakers. It also calls the JSON-RPC and beacon API on the ports the selected packages declare. The rest of the `nodes` field is defined but not used yet, see [Not used yet](#not-used-yet).
 :::
 
 ## What the user sees
@@ -89,7 +89,7 @@ One JSON object, printed as the **last line of stdout** of the healthcheck. At m
 | `awaitingTarget` | `true` | The client has nothing to sync towards yet. Omit otherwise. |
 | `background` | string, up to 60 characters | Work that continues after reaching the head, e.g. `Indexing transactions`. |
 | `issues` | up to 5 strings, up to 120 characters each | Problems the client reports about itself, e.g. `Low disk space`. |
-| `details` | up to 8 `{ "label", "value" }` objects, each string up to 80 characters | Extra lines for the tooltip, already formatted. |
+| `details` | up to 8 `{ "label", "value" }` objects, label up to 40 characters, value up to 120 | Extra lines for the tooltip, already formatted. |
 
 For an execution client the dappmanager reads `state` (only `starting`, see below), `phase`, `progress`, `position`, `target`, `awaitingTarget`, `background`, `issues` and `details`. It takes the latest block and peers from the client's JSON-RPC, so `height`, `headTime`, `peers` and `unit` are not read today; include them anyway, they are cheap and useful for other consumers.
 
@@ -194,7 +194,7 @@ Staker packages use the helpers in [`node_status_tools.sh`](https://github.com/d
 | `ns_block_head` | Prints `height=<n> headTime=<n>` of the latest block, to pass unquoted to `ns_emit`. |
 | `ns_emit <state> [key=value ...]` | Prints the report as one JSON line. Repeat `issue=<text>` and `detail=<Label>:<Value>`. Exit 0 for `starting`, `syncing` and `synced`, 1 for `error`. |
 
-`NS_TIMEOUT` sets the timeout of every request (default 3 s). `ns_emit` drops empty and invalid values, caps `progress` at 99.9 unless the state is `synced`, and drops details, then issues, until the line fits in 2,048 bytes. It cuts detail labels to 40 characters and values to 120; the dashboard shows at most 80 of each.
+`NS_TIMEOUT` sets the timeout of every request (default 3 s). `ns_emit` drops empty and invalid values, caps `progress` at 99.9 unless the state is `synced`, and drops details, then issues, until the line fits in 2,048 bytes. It cuts detail labels to 40 characters and values to 120, the same limits the dappmanager applies.
 
 Example for an execution client (the snapshot marker and the metric are illustrative):
 
@@ -268,7 +268,7 @@ These parts of the `nodes` field are defined so packages can declare them now, b
 
 | Part | Status |
 | --- | --- |
-| `probe` (kind and ports) | Required, but not read yet: the dashboard reaches the selected clients through the Stakers aliases `execution.<network>.dncore.dappnode:8545` and `beacon-chain.<network>.dncore.dappnode:3500` (see [DNS](./dns.md#staker-packages---fullnode)). |
+| `probe.kind` and `probe.enginePort` | Required, but not read yet. The dashboard reaches the selected clients through the Stakers aliases `execution.<network>.dncore.dappnode` and `beacon-chain.<network>.dncore.dappnode` (see [DNS](./dns.md#staker-packages---fullnode)), on the declared `probe.rpcPort` and `probe.apiPort`, or on 8545 and 3500 when a package declares none. |
 | Reports from consensus clients | Not read: the consensus client's status comes from its beacon API alone. |
 | `probe.kind: "status-report"` and `maxHeadAgeSeconds` | Reserved for nodes that are not Ethereum clients, judged from their report. |
 | `role: "node"` and `role: "validator"` | Reserved. |
