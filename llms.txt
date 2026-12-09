@@ -17,6 +17,7 @@
 - [Web3Signer Workflows](https://docs.dappnode.io/docs/dev/github-actions/staker-packages/web3signer.md): GitHub Actions workflows for the Dappnode Web3Signer package (to be designed).
 - [Standard Packages CI](https://docs.dappnode.io/docs/dev/github-actions/standard-packages.md): GitHub Actions workflows for standard Dappnode packages including upstream version checking and release automation.
 - [📊 Package Metrics](https://docs.dappnode.io/docs/dev/metrics.md): Prometheus and Grafana metrics framework for DAppNode packages via DMS.
+- [🩺 Node Status Reports](https://docs.dappnode.io/docs/dev/node-status.md): How a node package declares its nodes in the manifest and reports what its client is doing through its Docker healthcheck, for the Dappnode dashboard.
 - [🔔 Package Notifications (Coming soon)](https://docs.dappnode.io/docs/dev/notifications.md): Notification system for alerting users about events via the DAppNode UI.
 - [Agent-assisted package development](https://docs.dappnode.io/docs/dev/package-development/agent-assisted-development.md): Use Dappmanager MCP tools to develop, validate, upload, install, and debug Dappnode packages with external coding agents.
 - [Multi-Config Package Development](https://docs.dappnode.io/docs/dev/package-development/multi-configuration.md): Guide for developing multi-variant packages supporting different networks from one codebase.

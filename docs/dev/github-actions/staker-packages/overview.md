@@ -8,6 +8,10 @@
 
 Staker packages require more complex CI than standard packages because they need integration testing on real Dappnode hardware. This ensures that execution clients, consensus clients, web3signer, and MEV-boost work correctly together in a real staking environment.
 
+:::tip
+Client packages also tell the dashboard what their client is doing (sync phase, progress, pre-start work) through a status report printed by their Docker healthcheck, using the shared helpers in `staker-package-scripts`. See [Node Status Reports](../../node-status.md).
+:::
+
 ## Architecture
 
 The staker package CI runs on a **GitHub self-hosted runner** with the following characteristics:

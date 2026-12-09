@@ -103,6 +103,7 @@ volumes:
 | [description](#description)           | `string`                | **Required** |
 | [type](#type)                         | `enum`                  | **Required** |
 | [chain](#chain)                       | `enum` or `object`      | Optional     |
+| [nodes](#nodes)                       | `object`                | Optional     |
 | [mainService](#mainservice)           | `string`                | Optional     |
 | [dockerTimeout](#dockertimeout)       | `string`                | Optional     |
 | [dependencies](#dependencies)         | `object`                | Optional     |
@@ -239,21 +240,57 @@ Examples:
 
 ### chain
 
-Optional blockchain-driver metadata used to show node synchronization status. The value is either a driver name or an object with `driver`, optional `serviceName` and optional `portNumber`.
+Legacy blockchain-driver metadata. The value is either a driver name (`ethereum`, `ethereum-beacon-chain`, `ethereum2-beacon-chain-prysm`, `bitcoin` or `monero`) or an object with `driver`, optional `serviceName` and optional `portNumber`.
 
-Supported driver names are `ethereum`, `ethereum-beacon-chain`, `ethereum2-beacon-chain-prysm`, `bitcoin` and `monero`.
+The field is still valid, but the dappmanager no longer uses it to show a synchronization status. To describe the nodes a package runs and report their sync status, use [`nodes`](#nodes).
 
-For a package whose resolved compose includes an `execution` service, an explicit target looks like:
+An explicit `serviceName` must exist in the resolved compose.
+
+### nodes
+
+Nodes this package runs, keyed by compose service name. The dappmanager uses it to know which role a service holds, how to probe it and where its status report comes from. See [Node Status Reports](../node-status.md) for the report and the healthcheck that prints it.
+
+- is optional
+- type: `object`, each value an `object` with the following properties:
+
+| Property | Type | Required | Meaning |
+|---|---|---|---|
+| `role` | string | **Required** | `execution`, `consensus`, `node` or `validator`. |
+| `network` | string | Optional | Dappmanager network name: `mainnet`, `gnosis`, `hoodi`, `sepolia` or `lukso`. Set it in each variant manifest. |
+| `probe` | object | **Required** | How the dappmanager probes the node, see below. |
+| `report` | `"healthcheck"` or object | Optional | `"healthcheck"` when the service's Docker healthcheck prints a status report. The object form `{ "http": { "port", "path" } }` is reserved. |
+| `validatorService` | string | Optional | Reserved. `consensus` only: compose service that runs the validator client. |
+| `requires` | `{ network, role }[]` | Optional | Reserved. Nodes this one needs. |
+
+`probe` properties:
+
+| Property | Type | Required | Meaning |
+|---|---|---|---|
+| `kind` | string | **Required** | `ethereum-execution`, `ethereum-beacon` or `status-report` (reserved). |
+| `rpcPort` | integer | Optional | JSON-RPC port of an `ethereum-execution` node. |
+| `enginePort` | integer | Optional | Engine API port of an `ethereum-execution` node. |
+| `apiPort` | integer | Optional | Beacon API port of an `ethereum-beacon` node. |
+| `maxHeadAgeSeconds` | integer | Optional | Reserved. `status-report` only: age of the latest block after which a node reporting `synced` is shown as behind. |
+
+Each key must name the compose service whose container runs the healthcheck. Use ports only, never hostnames or URLs. Unknown fields and values are ignored. Today the dappmanager reads the report of an `execution` node with `report: "healthcheck"`; the parts marked reserved are [not used yet](../node-status.md#not-used-yet).
+
+Shared fields go in the root manifest and each variant adds only `network`; the SDK merges them recursively. Root manifest:
 
 ```json
-{
-  "driver": "ethereum",
-  "serviceName": "execution",
-  "portNumber": 8545
+"nodes": {
+  "reth": {
+    "role": "execution",
+    "probe": { "kind": "ethereum-execution", "rpcPort": 8545, "enginePort": 8551 },
+    "report": "healthcheck"
+  }
 }
 ```
 
-An explicit `serviceName` must exist in the resolved compose. Omitting it preserves the runtime’s default service selection.
+Variant manifest (`package_variants/mainnet/dappnode_package.json`):
+
+```json
+"nodes": { "reth": { "network": "mainnet" } }
+```
 
 ### mainService
 

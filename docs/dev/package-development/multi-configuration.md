@@ -59,6 +59,8 @@ Manifest objects merge recursively, scalars are overridden, and arrays merge by 
 
 After merging, every `upstream[].arg` must exist in the compose and every service declaring it must match the upstream version. Explicit `mainService`, `chain.serviceName`, `backup[].service` and `globalEnvs[].services` values must name services in the resolved compose.
 
+For [`nodes`](../references/manifest.md#nodes), the root manifest declares each node's `role`, `probe` and `report`, and each variant adds only its `network`. See [Node Status Reports](../node-status.md).
+
 You can add more variants as needed by creating additional directories and files following this structure.
 
 ### Customize the Avatar
