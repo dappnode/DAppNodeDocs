@@ -411,6 +411,11 @@ const sidebars = {
           id: "user/install/overview",
         },
         {
+          type: "doc",
+          label: "Reinstall Dappnode",
+          id: "user/install/reinstall",
+        },
+        {
           type: "category",
           label: "Linux (Debian/Ubuntu)",
           items: [
