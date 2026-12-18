@@ -17,7 +17,20 @@ It comes down to three things: **back up**, **install**, **restore**.
 | The configuration of all your packages | The data of the packages listed in the yellow box on the backup page |
 | Important package data, such as validator keys and their slashing protection | |
 
-:::caution If you run validators
+## Running validators? Read this first
+
+:::danger Never run the same validators in two places
+If the same validator keys sign from two machines at the same time, the network **slashes** them: you lose part of your stake, the validator is expelled, and it cannot be undone.
+
+Your backup contains your validator keys. So:
+
+- **Restore the backup only when the old Dappnode is off for good.** Reinstalling on the same machine takes care of this, because the installation erases the old one. If you restore on a **different** machine, switch the old one off first and never turn it on again with those validators.
+- **Do not restore the same backup on two Dappnodes.**
+- **Do not import those keys anywhere else** (another Dappnode, another staking service) while they can still run here.
+- **When in doubt, wait.** A validator that is offline for a while only misses some rewards. A slashed validator is gone.
+:::
+
+:::caution Expect some downtime
 Your nodes have to sync again before your validators can work. Depending on the network and your hardware this takes from a few hours to a few days, and your validators miss their duties during that time.
 :::
 
@@ -35,13 +48,13 @@ Your nodes have to sync again before your validators can work. Depending on the 
 3. Read the yellow box, if there is one. It lists the packages whose data is **not** in the backup. If one of them holds something you cannot recreate, save it separately first.
 4. Type your **admin password** and choose a new **backup password**. The backup is locked with this password, and it cannot be opened without it.
 5. Click **Create backup**.
-6. If you run validators, Dappnode asks what to do with them. Choose **Stop, I'm moving** (_I am moving or reinstalling this Dappnode_). Your validators stop and stay stopped, so the backup holds exactly what they last signed.
+6. If you run validators, Dappnode asks what to do with them. Choose **Stop, I'm moving** (_I am moving or reinstalling this Dappnode_). Your validators stop and stay stopped, so the backup holds exactly what they last signed. Do not choose _Pause and copy_ here: it leaves your validators running on this Dappnode, and they must be stopped before the backup is restored anywhere.
 7. The backup file downloads to your computer. Its name ends in `.dnbackup`.
 
 ![Full backup](/img/full-backup-create.png)
 
 :::danger Keep the file and the password safe
-Check that the `.dnbackup` file is on your computer before you continue, and keep it somewhere other than the Dappnode. The next step erases the Dappnode's disk. If your validator keys were in the backup, this file is the only copy of them.
+Check that the `.dnbackup` file is on your computer before you continue, and keep it somewhere other than the Dappnode. The next step erases the Dappnode's disk. If your validator keys were in the backup, this file is the only copy of them, and anyone who has the file and its password has your keys.
 :::
 
 ## 2. Install Dappnode from the ISO
@@ -67,11 +80,17 @@ A Dappnode can only restore a backup made on its own version or an older one. Th
 
 ## 5. Restore your backup
 
+:::danger Before you restore: is the old Dappnode off?
+If you reinstalled on the same machine, the old Dappnode is already gone and you can continue.
+
+If your old Dappnode is **another machine**, switch it off now and keep it off. Restoring this backup while the old Dappnode still runs your validators gets them **slashed**.
+:::
+
 1. Go to **System > Backup** and scroll to **Restore**.
 2. Click **Choose File** and select your `.dnbackup` file.
 3. Type the **backup password** and click **Read backup**.
 4. Choose **Exact clone**. This makes the new Dappnode a copy of the old one: settings, admin login and package data.
-5. Review what the restore will do and tick the confirmation. Type the admin password of the **new** Dappnode, the one you registered in step 3.
+5. Review what the restore will do. If the backup has validator keys, it asks you to confirm that the old Dappnode is switched off and will stay off. Tick it only if that is true. Then type the admin password of the **new** Dappnode, the one you registered in step 3.
 6. Click **Restore**.
 
 When it finishes, log in with the admin password of your **old** Dappnode.
@@ -80,11 +99,12 @@ When it finishes, log in with the admin password of your **old** Dappnode.
 
 Validator packages come back **stopped**, so nothing is signed before you decide.
 
-1. Wait until your nodes have synced. You can follow it on the **Dashboard**.
-2. Open each validator package and start it.
+1. Make sure, one last time, that these validators are not running anywhere else. If the old Dappnode was another machine and you are not sure it has been off for at least 15 minutes, wait.
+2. Wait until your nodes have synced. You can follow it on the **Dashboard**.
+3. Open each validator package and start it.
 
 :::tip You are done
-Your Dappnode is back, on an operating system that receives updates. Keep the backup file for a while, until you have seen everything working.
+Your Dappnode is back, on an operating system that receives updates. Keep the backup file for a while, until you have seen everything working, and never restore it on another machine while this one runs your validators.
 :::
 
 ## Need help?
