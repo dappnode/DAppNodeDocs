@@ -77,10 +77,11 @@
 - [Temperature](https://docs.dappnode.io/docs/user/hardware/temperature.md): How to monitor CPU temperature via dashboard and configure temperature alerts.
 - [Install - ARM](https://docs.dappnode.io/docs/user/install/arm.md): ARM installation guide using script method, plus instructions to add external SSD storage.
 - [Dappnode commands](https://docs.dappnode.io/docs/user/install/dappnode-commands.md): Reference list of CLI commands: wifi, VPN credentials, status, start, and stop Dappnode.
-- [ISO Installation](https://docs.dappnode.io/docs/user/install/iso.md): Guide to install Dappnode from ISO: download, burn to USB, boot, and follow prompts.
+- [ISO Installation](https://docs.dappnode.io/docs/user/install/iso.md): Guide to install Dappnode from the ISO: what you need, which file to download, preparing the USB stick, booting from it and the first start.
 - [Linux (Debian/Ubuntu)](https://docs.dappnode.io/docs/user/install/linux.md): Overview of installing Dappnode on Linux: ISO and script methods for server and desktop use cases.
 - [macOS Installation](https://docs.dappnode.io/docs/user/install/macos.md): Guide to install Dappnode on macOS via script, covering both desktop and server modes.
 - [Installation Overview](https://docs.dappnode.io/docs/user/install/overview.md): Installation overview: supported platforms, hardware specs by use case, and installation method comparison.
+- [Reinstall Dappnode](https://docs.dappnode.io/docs/user/install/reinstall.md): Step-by-step guide to reinstall Dappnode on the same machine: full backup, install from the latest ISO, update, restore the backup and start validators.
 - [Script Installation](https://docs.dappnode.io/docs/user/install/script.md): Install Dappnode via bash script on Debian/Ubuntu, including prerequisites, install modes, and update commands.
 - [Advanced Script Options](https://docs.dappnode.io/docs/user/install/script/advanced.md): Full reference of all CLI flags and environment variables for the Dappnode install script.
 - [Nexus Chat](https://docs.dappnode.io/docs/user/nexus-chat.md): Use Nexus chat in Dappmanager to ask questions, inspect Dappnode status, search docs, review logs, and start confirmed package workflows.

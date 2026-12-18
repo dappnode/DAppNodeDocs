@@ -6,70 +6,60 @@
 
 # ISO Installation
 
-When you want to perform a clean installation by installing the base operating system and Dappnode. Installing from an ISO will wipe the machine data and install Dappnode over Debian.
+The ISO installs Dappnode together with its operating system (Debian) on a machine of its own. It is the recommended way to install on a dedicated machine.
 
-## Get the ISO
-
-You can get the image downloading directly from [Dappnode ISO](https://github.com/dappnode/Dappnode/releases) or if you prefer you can build it from the [source](https://github.com/dappnode/Dappnode#install-dappnode-with-iso).
-
-:::note Attended VS Unattended ISO
-
-- **Attended ISO**: An attended ISO installation involves a manual setup process where the user must be present to make choices, answer prompts, and guide the installation through its various stages. It provides more control over the configuration, allowing for customization based on specific needs.
-
-- **Unattended ISO**: The unattended ISO installation is an automated process where pre-defined settings are used to install Dappnode without user intervention. This is ideal for straightforward installations where default configurations are preferred. It speeds up the process and ensures consistency in the setup.
-
-Consider your specific requirements and the level of customization you need when deciding between these two installation methods.
+:::danger The installation erases the machine
+Everything on the machine's disk is deleted. If it already runs a Dappnode, follow [Reinstall Dappnode](/docs/user/install/reinstall) first, so you have a backup to restore.
 :::
 
+## What you need
 
-## Burn the ISO in a USB
+- A **USB stick** of 2 GB or more. Everything on it will be erased.
+- **Another computer** to download the ISO and prepare the USB stick.
+- A **screen and a keyboard** connected to the machine during the installation.
+- An **Ethernet cable** connecting the machine to your router. The installer downloads part of the system, so it fails without internet.
 
-Burn the ISO to a USB stick. To do so we recommend using [Balena Etcher](https://www.balena.io/etcher/) for the OS with which you will prepare the USB to boot from your server and install Dappnode.
+## 1. Download the ISO
 
-:::danger
-If you trigger the installation in a machine containing data, all existing data will be erased.
+Go to the [latest Dappnode release](https://github.com/dappnode/DAppNode/releases/latest). Under **Assets** there are two files that end in `.iso`. Download one:
+
+| ISO | What it does | Choose it if |
+| --- | --- | --- |
+| **Unattended** | Installs everything by itself, without asking anything | You want the simplest path (**recommended**) |
+| **Attended** | Asks you about language, disk and user during the installation | The machine has more than one disk, or you want to decide those details |
+
+:::caution More than one disk?
+The unattended ISO uses **every** internal disk of the machine and erases all of them without asking. If one of your disks holds data you want to keep, use the attended ISO or unplug that disk first.
 :::
 
-## Boot from the USB
+## 2. Prepare the USB stick
 
-After burning the ISO to the USB stick:
+1. Download and open [Balena Etcher](https://etcher.balena.io/#download-etcher).
+2. Plug in the USB stick.
+3. Select the ISO you downloaded, select the USB stick, and click **Flash!**.
 
-1. **Insert** the USB stick into the machine where you want to install Dappnode.
-2. **Reboot** the machine.
-3. During the boot process, access the **boot menu** (the key to press varies depending on the machine manufacturer; commonly used keys include F2, F10, F12, ESC, or DEL).
-4. **Select** the USB stick as the boot device.
+![Open Etcher](/img/Open_Etcher.png)
 
-The machine should now boot from the USB, and you'll see the Dappnode installation interface.
+## 3. Start the machine from the USB stick
 
-:::info
-Make sure that an Ethernet cable is plugged in to your device during the installation process, otherwise it will fail.
+1. Plug the USB stick, the Ethernet cable, the screen and the keyboard into the machine.
+2. Turn it on and open the **boot menu**. The key depends on the manufacturer: usually **F2**, **F10**, **F12**, **ESC** or **DEL**, pressed right after turning it on.
+3. Select the USB stick.
+
+## 4. Install
+
+- **Unattended ISO**: the installation runs by itself. Wait until it finishes.
+- **Attended ISO**: follow the questions on the screen.
+
+When it finishes, remove the USB stick and let the machine restart. It may restart twice before Dappnode is ready.
+
+:::tip User and password of the machine
+The unattended ISO creates the user `dappnode` with the password `dappnode.s0`. You only need them to log in on the machine itself. Change the password during the [setup](/docs/user/getting-started/setup#change-host-user-password).
 :::
 
-## Follow the Installation Prompts
+## 5. Open your Dappnode
 
-- If you've chosen the **Attended ISO**, you'll be presented with a series of prompts asking for configuration details and preferences. Follow the on-screen instructions and provide the necessary input to proceed.
-  
-- If you've opted for the **Unattended ISO**, the installation will proceed automatically, using predefined settings.
+After a few minutes Dappnode is running. You no longer need the screen and the keyboard: you use Dappnode from another device.
 
-:::tip Default Credentials
-If you're using the Unattended ISO, the default credentials are:
-
-**user**: `dappnode` 
-
-**pass**: `dappnode.s0`
-:::
-
-## Final Steps
-
-Once the installation is complete:
-
-1. **Remove** the USB stick.
-2. **Reboot** the machine (you might need to do this twice)
-3. On startup, Dappnode should be running. You can check it by executing `docker ps` in the terminal and some of the [Dappnode Commands](/docs/user/install/dappnode-commands)
-4. Finally, you can begin the post-installation setup and configuration.
-
-:::info
-Remember to keep your Dappnode running 24/7 for optimal performance, especially if you are hosting blockchain nodes or other continuous services.
-:::
-
-Congratulations! You've successfully installed Dappnode using the ISO method. For any further assistance or troubleshooting, always refer to the official Dappnode documentation or community support.
+- **New Dappnode?** Continue with [Access Dappnode via Wi-Fi](/docs/user/getting-started/access-dappnode-via-wifi).
+- **Reinstalling?** Go back to [Reinstall Dappnode](/docs/user/install/reinstall#3-open-your-new-dappnode) and continue with step 3.

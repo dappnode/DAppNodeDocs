@@ -8,6 +8,10 @@
 
 Dappnode can be installed on **Linux (Debian/Ubuntu)** and **macOS** machines. Whether you are setting up a dedicated home server or running Dappnode on your personal computer, choose the platform and installation method that best fits your needs.
 
+:::tip Already have a Dappnode?
+If your Dappnode tells you that its operating system no longer receives security updates, or you simply want a fresh start, follow [Reinstall Dappnode](/docs/user/install/reinstall). It takes you through the backup, the installation and the restore, step by step.
+:::
+
 ## Supported Platforms
 
 | Platform | Installation Methods | Notes |
