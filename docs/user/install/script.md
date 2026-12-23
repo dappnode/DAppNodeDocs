@@ -67,13 +67,15 @@ After the installation completes, reboot your machine (you might need to do this
 shutdown -r now
 ```
 
-## Restore to the Latest Version
+## Repair an Installation
 
-If you are experiencing any problem or just want to make sure you are running the latest Dappnode versions, execute this command in the Dappnode terminal. This will update the core packages to the latest versions without erasing any data from your volumes.
+If you cannot access the Dappnode UI, or a core package is missing, execute this command in the Dappnode terminal. It restores missing files of the core packages, updates the Dappmanager if there is a newer version, and starts it. Your settings and the data in your volumes are kept.
 
 ```bash
 sudo wget -O - https://installer.dappnode.io | sudo UPDATE=true bash
 ```
+
+Packages that are already installed are not changed. To update them, use the Dappnode UI. See [Running the installer again](/docs/user/install/script/advanced#running-the-installer-again) for the details.
 
 ## Uninstall
 

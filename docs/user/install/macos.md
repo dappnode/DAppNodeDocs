@@ -79,9 +79,9 @@ Once connected, access the Dappnode UI at [http://my.dappnode](http://my.dappnod
 - **Host scripts**: Some Linux-specific host operations are automatically disabled on macOS (`DISABLE_HOST_SCRIPTS=true`).
 - **Sleep/Suspend**: If your Mac goes to sleep, Docker containers will be paused. Disable sleep in System Settings for server usage.
 
-## Restore to the Latest Version
+## Repair an Installation
 
-To update Dappnode to the latest version without erasing any data:
+To restore missing files of the core packages and update the Dappmanager to the latest version, without erasing any data or setting:
 
 ```bash
 curl -fsSL https://installer.dappnode.io | UPDATE=true bash
