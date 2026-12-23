@@ -161,13 +161,13 @@ sudo apt-get install -y kbd
 (**2**) Install the prerequisites using the following command:
 
 ```bash
-sudo wget -O - https://prerequisites.dappnode.io | sudo bash
+curl -fsSL https://prerequisites.dappnode.io -o dappnode_install_pre.sh && sudo bash dappnode_install_pre.sh
 ```
 
 (**3**) Install the dappnode package using the following command:
 
 ```bash
-sudo wget -O - https://installer.dappnode.io | sudo bash
+curl -fsSL https://installer.dappnode.io -o dappnode_install.sh && sudo bash dappnode_install.sh
 ```
 
 (**4**) Finally, run the command:

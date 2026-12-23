@@ -27,10 +27,10 @@ The Dappnode installation script supports a variety of flags and environment var
 
 ## Environment Variables
 
-All flags can also be passed as environment variables. Environment variables are useful when piping the installer from a URL:
+All flags can also be passed as environment variables. For example:
 
 ```bash
-sudo wget -O - https://installer.dappnode.io | sudo MINIMAL=true bash
+curl -fsSL https://installer.dappnode.io -o dappnode_install.sh && sudo MINIMAL=true bash dappnode_install.sh
 ```
 
 | Variable             | Default                                                                             | Description                                                |
@@ -80,19 +80,19 @@ HTTPS is automatically skipped if ports 80 or 443 are already in use by another 
 ### Full server installation with update
 
 ```bash
-sudo wget -O - https://installer.dappnode.io | sudo UPDATE=true bash
+curl -fsSL https://installer.dappnode.io -o dappnode_install.sh && sudo UPDATE=true bash dappnode_install.sh
 ```
 
 ### Lite installation for a Linux desktop
 
 ```bash
-sudo wget -O - https://installer.dappnode.io | sudo bash -s -- --lite
+curl -fsSL https://installer.dappnode.io -o dappnode_install.sh && sudo bash dappnode_install.sh --lite
 ```
 
 ### Minimal installation for a personal Mac
 
 ```bash
-sudo wget -O - https://installer.dappnode.io | sudo bash -s -- --minimal
+curl -fsSL https://installer.dappnode.io -o dappnode_install.sh && sudo bash dappnode_install.sh --minimal
 ```
 
 ### Custom package selection
@@ -100,19 +100,19 @@ sudo wget -O - https://installer.dappnode.io | sudo bash -s -- --minimal
 Install only BIND, WIREGUARD, and DAPPMANAGER:
 
 ```bash
-sudo wget -O - https://installer.dappnode.io | sudo bash -s -- --packages BIND,WIREGUARD,DAPPMANAGER
+curl -fsSL https://installer.dappnode.io -o dappnode_install.sh && sudo bash dappnode_install.sh --packages BIND,WIREGUARD,DAPPMANAGER
 ```
 
 ### Using a custom IPFS gateway
 
 ```bash
-sudo wget -O - https://installer.dappnode.io | sudo bash -s -- --ipfs-endpoint https://my-ipfs-gateway.example.com
+curl -fsSL https://installer.dappnode.io -o dappnode_install.sh && sudo bash dappnode_install.sh --ipfs-endpoint https://my-ipfs-gateway.example.com
 ```
 
 ### Setting a static IP
 
 ```bash
-sudo wget -O - https://installer.dappnode.io | sudo bash -s -- --static-ip 192.168.1.100
+curl -fsSL https://installer.dappnode.io -o dappnode_install.sh && sudo bash dappnode_install.sh --static-ip 192.168.1.100
 ```
 
 ### Using a local profile for offline installation
@@ -124,5 +124,5 @@ sudo bash dappnode_install.sh --local-profile-path /path/to/.dappnode_profile
 ### Combining flags
 
 ```bash
-sudo wget -O - https://installer.dappnode.io | sudo bash -s -- --lite --static-ip 192.168.1.50 --update
+curl -fsSL https://installer.dappnode.io -o dappnode_install.sh && sudo bash dappnode_install.sh --lite --static-ip 192.168.1.50 --update
 ```

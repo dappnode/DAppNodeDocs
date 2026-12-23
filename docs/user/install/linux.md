@@ -32,7 +32,7 @@ The installer supports different modes depending on whether your machine will be
 Install the full Dappnode package set. This is the default behavior:
 
 ```bash
-sudo wget -O - https://installer.dappnode.io | sudo bash
+curl -fsSL https://installer.dappnode.io -o dappnode_install.sh && sudo bash dappnode_install.sh
 ```
 
 This installs all core components including HTTPS, BIND, IPFS, VPN, WIREGUARD, DAPPMANAGER, WIFI, NOTIFICATIONS, and PREMIUM.
@@ -49,7 +49,7 @@ This installs all core components including HTTPS, BIND, IPFS, VPN, WIREGUARD, D
 If you want to run Dappnode on your personal Linux desktop or laptop, use the `--lite` flag. This installs a reduced set of components (BIND, VPN, WIREGUARD, DAPPMANAGER, NOTIFICATIONS, PREMIUM) without WIFI, IPFS, or HTTPS:
 
 ```bash
-sudo wget -O - https://installer.dappnode.io | sudo bash -s -- --lite
+curl -fsSL https://installer.dappnode.io -o dappnode_install.sh && sudo bash dappnode_install.sh --lite
 ```
 
 **Connectivity options after installation:**

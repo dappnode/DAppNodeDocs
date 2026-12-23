@@ -18,8 +18,10 @@ Before installing Dappnode, you need:
 To install all prerequisites at once, run:
 
 ```bash
-sudo wget -O - https://prerequisites.dappnode.io | sudo bash
+curl -fsSL https://prerequisites.dappnode.io -o dappnode_install_pre.sh && sudo bash dappnode_install_pre.sh
 ```
+
+If `curl` is not available, install it first with `sudo apt-get update && sudo apt-get install -y curl`.
 
 If you already have the dependencies installed you can skip this step.
 
@@ -30,7 +32,7 @@ If you already have the dependencies installed you can skip this step.
 For a dedicated server running 24/7:
 
 ```bash
-sudo wget -O - https://installer.dappnode.io | sudo bash
+curl -fsSL https://installer.dappnode.io -o dappnode_install.sh && sudo bash dappnode_install.sh
 ```
 
 This installs all core components: HTTPS, BIND, IPFS, VPN, WIREGUARD, DAPPMANAGER, WIFI, NOTIFICATIONS, and PREMIUM.
@@ -40,7 +42,7 @@ This installs all core components: HTTPS, BIND, IPFS, VPN, WIREGUARD, DAPPMANAGE
 For a personal Linux desktop or laptop, use the `--lite` flag to install a reduced set of components:
 
 ```bash
-sudo wget -O - https://installer.dappnode.io | sudo bash -s -- --lite
+curl -fsSL https://installer.dappnode.io -o dappnode_install.sh && sudo bash dappnode_install.sh --lite
 ```
 
 This installs: BIND, VPN, WIREGUARD, DAPPMANAGER, NOTIFICATIONS, and PREMIUM.
@@ -54,7 +56,7 @@ When running in `--lite` (desktop) mode, `.dappnode` domain resolution is curren
 For the smallest possible footprint (useful for testing or custom setups):
 
 ```bash
-sudo wget -O - https://installer.dappnode.io | sudo bash -s -- --minimal
+curl -fsSL https://installer.dappnode.io -o dappnode_install.sh && sudo bash dappnode_install.sh --minimal
 ```
 
 This installs only: BIND, DAPPMANAGER, NOTIFICATIONS, and PREMIUM.
@@ -72,7 +74,7 @@ shutdown -r now
 If you are experiencing any problem or just want to make sure you are running the latest Dappnode versions, execute this command in the Dappnode terminal. This will update the core packages to the latest versions without erasing any data from your volumes.
 
 ```bash
-sudo wget -O - https://installer.dappnode.io | sudo UPDATE=true bash
+curl -fsSL https://installer.dappnode.io -o dappnode_install.sh && sudo UPDATE=true bash dappnode_install.sh
 ```
 
 ## Uninstall
@@ -80,7 +82,7 @@ sudo wget -O - https://installer.dappnode.io | sudo UPDATE=true bash
 This command will uninstall Dappnode components (but not Docker).
 
 ```bash
-wget -qO - https://uninstaller.dappnode.io | sudo bash
+curl -fsSL https://uninstaller.dappnode.io -o dappnode_uninstall.sh && sudo bash dappnode_uninstall.sh
 ```
 
 ## Advanced Options
