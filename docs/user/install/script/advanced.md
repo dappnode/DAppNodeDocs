@@ -12,7 +12,7 @@ The Dappnode installation script supports a variety of flags and environment var
 
 | Flag                          | Description                                                                                                                 | Equivalent Env Variable     |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| `--update`                    | Clean existing downloaded artifacts before installing. Useful to force a fresh re-download of all components.               | `UPDATE=true`               |
+| `--update`                    | Update the Dappmanager if there is a newer version. See [Running the installer again](#running-the-installer-again).         | `UPDATE=true`               |
 | `--static-ip <ipv4>`          | Set a static IP address for the Dappnode instance.                                                                          | `STATIC_IP=<ipv4>`          |
 | `--local-profile-path <path>` | Use a local `.dappnode_profile` file instead of downloading one from GitHub. Useful for offline or custom installations.    | `LOCAL_PROFILE_PATH=<path>` |
 | `--ipfs-endpoint <url>`       | Override the default IPFS gateway endpoint used to download packages.                                                       | `IPFS_ENDPOINT=<url>`       |
@@ -36,7 +36,7 @@ sudo wget -O - https://installer.dappnode.io | sudo MINIMAL=true bash
 
 | Variable             | Default                                                                             | Description                                                |
 | -------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `UPDATE`             | `false`                                                                             | Set to `true` to clean cached artifacts before installing. |
+| `UPDATE`             | `false`                                                                             | Set to `true` to update the Dappmanager.                   |
 | `STATIC_IP`          | _(empty)_                                                                           | IPv4 address to configure as static IP.                    |
 | `LOCAL_PROFILE_PATH` | _(empty)_                                                                           | Path to a local `.dappnode_profile` file.                  |
 | `IPFS_ENDPOINT`      | `https://ipfs-gateway-dev.dappnode.net`                                             | IPFS gateway URL for downloading packages.                 |
@@ -67,6 +67,34 @@ DAPPMANAGER is required for a functional installation. If you specify `--package
 HTTPS is automatically skipped if ports 80 or 443 are already in use by another service.
 :::
 
+## Running the installer again
+
+It is safe to run the installer on a host that already has Dappnode. Packages that are installed keep their version and their settings.
+
+| Command                             | What it does on a host with Dappnode                                                                                                                      |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No options                          | Restores compose files that are missing or not valid, and starts BIND and the Dappmanager if they are not running. No version changes.                    |
+| `--update`                          | The same, and updates the Dappmanager if there is a newer version. Update the other packages from the UI.                                                 |
+| `--packages`, `--lite`, `--minimal` | The same, and installs the packages of the list that are not installed. Packages that are not in the list are not removed.                                |
+
+The installer never installs an older version, and never starts other packages that you stopped. If it is interrupted, or there is no network, Dappnode keeps working as it was: run the installer again to complete it.
+
+To reset one package to its default settings, remove its container and its compose file, and install it again. For example, for the WiFi package:
+
+```bash
+sudo docker rm -f DAppNodeCore-wifi.dnp.dappnode.eth
+sudo rm /usr/src/dappnode/DNCORE/docker-compose-wifi.yml
+sudo wget -O - https://installer.dappnode.io | sudo bash -s -- --packages WIFI
+```
+
+### Exit codes
+
+| Code | Meaning                                                                                                            |
+| ---- | ------------------------------------------------------------------------------------------------------------------ |
+| `0`  | Done.                                                                                                              |
+| `1`  | Stopped. The last lines say why.                                                                                   |
+| `3`  | Finished, but the packages in the last lines did not start or could not be repaired. The rest of them are working. |
+
 ## Installation Mode Summary
 
 | Mode                 | Packages Installed                                                           | Use Case                                      |
@@ -78,7 +106,7 @@ HTTPS is automatically skipped if ports 80 or 443 are already in use by another 
 
 ## Examples
 
-### Full server installation with update
+### Repair an installation and update the Dappmanager
 
 ```bash
 sudo wget -O - https://installer.dappnode.io | sudo UPDATE=true bash
@@ -125,5 +153,5 @@ sudo bash dappnode_install.sh --local-profile-path /path/to/.dappnode_profile
 ### Combining flags
 
 ```bash
-sudo wget -O - https://installer.dappnode.io | sudo bash -s -- --lite --static-ip 192.168.1.50 --update
+sudo wget -O - https://installer.dappnode.io | sudo bash -s -- --lite --static-ip 192.168.1.50
 ```
